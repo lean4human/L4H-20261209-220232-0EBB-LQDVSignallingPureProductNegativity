@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One-dimensional systems and differing input and output dimensions are admitted. Nonempty removes zero-dimensional spaces from the physical domain.",
+      "clause": "finite-cptp-channel",
+      "conclusion": "The channel belongs to the matrix model to which the conjecture applies and the remaining directional hypothesis determines when a witness is required.",
+      "definitions": "A positive finite dimension corresponds to a nonempty finite basis type. The matrix action is the complex linear map transported from the bundled completely positive map.",
+      "dependencies": "The channel hypothesis uses Mathlib CompletelyPositiveMap and trace. The matrixAction definition transports through CStarMatrix.ofMatrixₗ.",
+      "hypotheses": "Complete positivity is bundled into p and trace preservation is imposed for every input matrix. This gives the CPTP condition in the README and in the paper.",
+      "nonvacuity": "For four two-dimensional subsystems the unitary swap gives a CPTP instance and sends different B₁ input states to different A₂ output states.",
+      "quantifiers": "The four subsystem types and their complex matrices are universally quantified before the channel. The witness variables follow the hypotheses.",
+      "scope_and_credit": "The source page 3 uses bipartite CPTP dynamics. The Lean domain gives the positive finite-dimensional algebraic form of the conjecture posed by Liu, Qiu, Dahlsten and Vedral.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When B₁ is one-dimensional its discard is equivalent to removing a trivial factor. When A₂ is one-dimensional the output marginal is the trace, so a CPTP factor exists.",
+      "clause": "directional-signalling",
+      "conclusion": "Failure of the factorization is the B₁-to-A₂ condition used in the implication. Channels that signal in both cross directions also satisfy this directional hypothesis.",
+      "definitions": "The trace on the left discards B₂ and retains A₂. On the right it discards B₁ and feeds the A₁ marginal to the candidate factor.",
+      "dependencies": "Target.lean applies its transported matrixAction and partialTraceRight to both sides of the factorization, with TracePreserving on the bundled CP factor.",
+      "hypotheses": "Equation (40) uses density operators, which complex-linearly span the matrix algebra. The equality extends by linearity. Appending a fixed trace-one B₁ state shows a CP factor preserves trace, since P and partial trace preserve trace.",
+      "nonvacuity": "In the two-qubit swap, keeping A₁ fixed and changing B₁ changes A₂. A factor of the A₁ input could give only the same output for those inputs.",
+      "quantifiers": "The hypothesis negates the existence of one CPTP factor t whose equation holds for every joint input matrix.",
+      "scope_and_credit": "Supplementary §V Eq. (40) supplies the no-signalling definition for this direction. Theorem 3 uses semicausality, while the conjecture after it assumes signalling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal indices the matrix unit is invariant under transpose. For unequal indices exactly the first factor has its indices interchanged.",
+      "clause": "input-transposed-cj",
+      "conclusion": "The constructed M₁₂ acts on A₁B₁A₂B₂ and is the unnormalized input-transposed CJ matrix used in the PDM.",
+      "definitions": "Equation (4) transposes the first tensor factor. The term single j i tensored with p applied to single i j is E_{ji} ⊗ P(E_{ij}).",
+      "dependencies": "The definition uses Matrix.single, Kronecker product and finite sums from Mathlib. Its argument comes from matrixAction.",
+      "hypotheses": "The chosen input coordinates are from an orthonormal product basis and the matrix action is complex linear. The term P(E_{ij}) thus makes sense off the diagonal.",
+      "nonvacuity": "There is at least one matrix unit for any allowed joint input. For the identity on a two-dimensional input the summands include both off-diagonal pairs.",
+      "quantifiers": "The finite double sum runs over every pair of matrix-unit indices of the joint A₁B₁ input basis.",
+      "scope_and_credit": "The transpose convention is Liu, Qiu, Dahlsten and Vedral’s Eq. (4). Their derivation uses qubits, and the registered finite-dimensional matrix expression retains the same indices and ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional input subsystem still admits unit vectors. Either zero vector fails the unit norm constraint, including in dimension one.",
+      "clause": "unit-pure-product-input",
+      "conclusion": "The two unit vectors supply exactly a pure product input. The strict inequality is checked for the reduced PDM obtained using that same input.",
+      "definitions": "The dot products star a ⬝ᵥ a and star b ⬝ᵥ b are the squared norms. Each vecMulVec with its starred vector is the rank-one projector onto that vector.",
+      "dependencies": "Mathlib supplies the finite complex dot product, pointwise star, vecMulVec and Kronecker product used in the input state.",
+      "hypotheses": "Both witnesses are required to have squared norm one. The vectors live on A₁ and B₁, so their projectors may be tensored to give a normalized input state.",
+      "nonvacuity": "Every nonempty finite index type has a coordinate vector of squared norm one. A pair of such vectors gives an example of an allowed pure product preparation.",
+      "quantifiers": "One pair of witness vectors is chosen existentially at the input after fixing the channel and its hypotheses.",
+      "scope_and_credit": "The phrase pure product input state is in the conjecture on PDF page 3. The preceding sentence about maximizing the monotone is a separate optimization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output identity is unnormalized with diagonal entries one. If the two products commute, the expression reduces to their common product.",
+      "clause": "two-time-pdm",
+      "conclusion": "The symmetrized matrix r is the full two-time PDM before discarding A₁ and B₂. The causal monotone is evaluated on the resulting B₁A₂ matrix.",
+      "definitions": "The rank-one projector product is tensored with the output identity. The scalar one-half multiplies M₁₂ρ + ρM₁₂ as in Eq. (5).",
+      "dependencies": "The expression uses cjMatrix, matrixAction, vecMulVec, Kronecker products, matrix multiplication and scalar multiplication.",
+      "hypotheses": "The product witnesses are normalized in the target. The PDM computation uses the same CPTP channel as in the signalling hypothesis.",
+      "nonvacuity": "The identity channel and a normalized coordinate input give a concrete instance of the construction. This calculation is defined even for channels outside the signalling hypothesis.",
+      "quantifiers": "The definitions build one operator ρ and one full two-time PDM for each fixed channel and pair of input vectors.",
+      "scope_and_credit": "Theorem 1 and Eq. (5) give the two-time formula for coarse-grained qubit measurements. Here it is taken as the algebraic definition on the stated finite matrix spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either discarded subsystem is one-dimensional, its sum has a single term. The two retained subsystem indices keep their given order.",
+      "clause": "reduced-pdm",
+      "conclusion": "The resulting matrix is indexed by B₁ × A₂ on both axes and implements Tr_{A₁ B₂} R₁₂ in Supplementary Eq. (42).",
+      "definitions": "The permutation sends ((a₁,b₂),(b₁,a₂)) to ((a₁,b₁),(a₂,b₂)). The partial trace takes diagonal entries on A₁B₂ and preserves the B₁A₂ order.",
+      "dependencies": "The definition uses Matrix.submatrix with the same permutation on rows and columns and a Finset sum over A₁ × B₂.",
+      "hypotheses": "Finiteness of A₁ and B₂ makes the partial trace a finite sum. The input is the joint matrix built in the preceding PDM definition.",
+      "nonvacuity": "The retained and discarded index products are nonempty for all allowed subsystem types, so the diagonal reduction is defined on all matrix entries.",
+      "quantifiers": "For each pair of B₁A₂ indices the reduction sums a common discarded index k over all of A₁ × B₂.",
+      "scope_and_credit": "The first equality of Eq. (42) defines the reduction used in the conjecture. Later equalities in Eq. (42) apply under the no-signalling assumption of Theorem 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace norm one gives f = 0 and is excluded by strict positivity. A unit-trace Hermitian matrix with a negative eigenvalue has trace norm greater than one.",
+      "clause": "strict-negativity",
+      "conclusion": "The comparison is 0 < traceNorm(R†) − 1, exactly equivalent to f(R_{B₁A₂}) > 0 in Eq. (2) and the conjecture.",
+      "definitions": "Lean defines traceNorm X as the real trace of the positive square root of X†X. Substitution of R† yields RR† and hence the paper’s f(R).",
+      "dependencies": "The target uses Mathlib conjugate transpose, matrix multiplication, CFC.sqrt, trace and its real part. All are applied to the finite reduced system.",
+      "hypotheses": "The chosen unit vectors and the channel determine the reduced matrix. The Gram matrix RR† is positive semidefinite, so its positive square root has real trace.",
+      "nonvacuity": "For example a Hermitian matrix with diagonal entries 1+ε and −ε for ε > 0 has trace-norm excess 2ε. This illustrates the strict test without asserting a witness for an arbitrary channel.",
+      "quantifiers": "The strict inequality is inside the existential scope and concerns the particular unit-vector pair for the fixed signalling channel.",
+      "scope_and_credit": "Equation (2) defines the numerical measure. The conjecture asks for a positive witness given signalling, and the TrureTuring theorem proves that implication at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85602125fde3618f2d07879dbbedcbece83da42873038d9239db90ddb1510b4e",
+  "repository": "lean4human/L4H-20261209-220232-0EBB-LQDVSignallingPureProductNegativity",
+  "reviewer_operation": "site-review-FnQyG9p9rUqeApuwLRDzgMpSl1YqZMkzKe2MaJPEb7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement gives one implication for every positive finite-dimensional bipartite CPTP channel that signals from B₁ to A₂. Its direction, unit pure-product witnesses, CJ convention, symmetric product, subsystem trace and strict causal-monotone inequality are all present in the Lean target. Equations (2), (4) and (5) in the main text and Eqs. (40) and (42) in Supplementary §V fix the definitions. The registered conjecture is the existence assertion following Theorem 3 on PDF page 3. The source attributes a restricted two-qubit unitary treatment to Supplementary §VI and poses the general existence claim as a conjecture. Existence of a pure product maximizer, the theorem on semicausal channels and the measurement-protocol questions have separate scopes.",
+  "source_digest": "07fe5938eeb40c8c24b91e87c4e6199f5b90ca97539e52d40c714677f97e4a94",
+  "target_id": "proposition"
+}
