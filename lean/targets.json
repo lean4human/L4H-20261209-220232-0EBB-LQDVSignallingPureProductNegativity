@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220232-0EBB-LQDVSignallingPureProductNegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite-dimensional bipartite quantum channel $\\mathcal{P}$ from $A_1 B_1$ to $A_2 B_2$ that permits signalling from $B_1$ to $A_2$, show that there exist unit vectors $a$ on $A_1$ and $b$ on $B_1$ such that the pure product input $|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|$ gives $f(R_{B_1 A_2})>0$.",
+          "title": "Liu–Qiu–Dahlsten–Vedral conjecture on pure product witnesses of quantum signalling",
+          "value": "A single pure product preparation can witness directional signalling through strict negativity of the reduced pseudo-density matrix. This gives a witness for arbitrary finite-dimensional CPTP dynamics, including nonunitary channels."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal{P}$ 是任意从 $A_1 B_1$ 到 $A_2 B_2$ 的有限维二体量子信道，且允许从 $B_1$ 向 $A_2$ 传信。证明存在 $A_1$ 上的单位向量 $a$ 和 $B_1$ 上的单位向量 $b$，使得以 $|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|$ 为纯乘积输入态时，约化伪密度矩阵满足 $f(R_{B_1 A_2})>0$。",
+          "title": "Liu–Qiu–Dahlsten–Vedral 关于用纯乘积输入态见证量子传信的猜想",
+          "value": "选取一个合适的纯乘积输入态后，约化伪密度矩阵的负性量值严格大于零，因而可以见证定向传信。该结论覆盖任意有限维 CPTP 动力学，包括非幺正信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiangjing Liu",
+          "Yixian Qiu",
+          "Oscar Dahlsten",
+          "Vlatko Vedral"
+        ],
+        "locator": "arXiv:2303.10544v4, printed and PDF p. 3, right column, the unnumbered conjecture beginning “We moreover conjecture that if the channel is signalling from B to A” in the paragraph beginning “Theorem 3 additionally has value”.",
+        "path": "README.md",
+        "prior_credit": "Liu, Qiu, Dahlsten and Vedral pose the conjecture after Theorem 3 and treat a restricted family of two-qubit unitary channels in Supplementary Information §VI. TrureTuring proves the witness statement for arbitrary positive finite dimensions in D5.S3.Quantum.QuantumChannels.SignallingPureProductNegativity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "a0394f0a109b358f29e94a5f1215ef281c3ce871",
+        "sha256": "07fe5938eeb40c8c24b91e87c4e6199f5b90ca97539e52d40c714677f97e4a94"
+      },
+      "state": "preparing",
+      "target_digest": "2bac712b5ac49419f57b397743f297bb4f7534aefabb9b2780d9662a8cbb32d0"
+    }
+  }
 }
