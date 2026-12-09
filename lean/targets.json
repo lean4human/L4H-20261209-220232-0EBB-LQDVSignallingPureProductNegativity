@@ -24,6 +24,30 @@
           "value": "选取一个合适的纯乘积输入态后，约化伪密度矩阵的负性量值严格大于零，因而可以见证定向传信。该结论覆盖任意有限维 CPTP 动力学，包括非幺正信道。"
         }
       },
+      "review": {
+        "boundary_cases": "One-dimensional subsystems are in scope. When B₁ or A₂ is one-dimensional the specified direction cannot signal, so the conditional conclusion imposes no witness there. The strict bound excludes a PDM that has trace norm exactly one.",
+        "correspondence": {
+          "conclusion": "There exist unit vectors a on A₁ and b on B₁ whose rank-one projectors form a product input with trace-norm excess strictly above zero on B₁A₂.",
+          "correspondence": "The Lean target gives a completely positive map and a separate trace-preservation hypothesis, tests factorization on complex matrices, and uses finite sums for the partial traces and matrix units. Passing the adjoint to traceNorm gives the source order RR† inside the positive square root.",
+          "definitions": "Equations (2), (4) and (5) give the causal monotone, input-transposed CJ matrix and symmetrized two-time PDM. Supplementary Eqs. (40) and (42) give semicausality and the B₁A₂ reduction.",
+          "hypotheses": "All four subsystem dimensions are positive and finite. The map is completely positive and trace preserving. The A₂ marginal fails to factor through discarding B₁ followed by a CPTP map on A₁.",
+          "reviewer": "site-review-FnQyG9p9rUqeApuwLRDzgMpSl1YqZMkzKe2MaJPEb7w",
+          "scope": "The registration uses the algebraic Eqs. (2), (4) and (5) on positive finite dimensions. The source derives its operational PDM with qubit coarse-grained measurements. The conjecture concerns existence for each signalling channel. Theorem 3 and the pure-product optimization question have separate conclusions.",
+          "source_statement": "The unnumbered conjecture on PDF page 3 after Theorem 3 asks for a pure product input with f(R_{B_1 A_2}) > 0 whenever the channel signals from B to A."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the matrix action, partial traces, CJ and PDM from matrix operations. Proof attribution is attached separately to the fixed TrureTuring result.",
+        "domains": "The four Fintype and Nonempty conditions represent positive finite dimensions over ℂ. The product index types represent the two input and two output systems with no equality of dimensions required.",
+        "evidence": {
+          "audit_sha256": "e41ff8d348c5bbc96f5d7bce34410b5ad983f3a2ff65fd9d242bf001716da258",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85602125fde3618f2d07879dbbedcbece83da42873038d9239db90ddb1510b4e"
+        },
+        "nonvacuity": "The swap of two qubits is CPTP and its A₂ output equals the B₁ input. Product inputs with the same A₁ state and different B₁ states give different A₂ marginals, so the signalling hypothesis has instances.",
+        "preparer": "site-publication-a0394f0a109b358f29e94a5f1215ef281c3ce871",
+        "reviewer": "site-review-FnQyG9p9rUqeApuwLRDzgMpSl1YqZMkzKe2MaJPEb7w",
+        "source_sha256": "07fe5938eeb40c8c24b91e87c4e6199f5b90ca97539e52d40c714677f97e4a94",
+        "target_digest": "2bac712b5ac49419f57b397743f297bb4f7534aefabb9b2780d9662a8cbb32d0"
+      },
       "source": {
         "authors": [
           "Xiangjing Liu",
@@ -37,7 +61,7 @@
         "revision": "a0394f0a109b358f29e94a5f1215ef281c3ce871",
         "sha256": "07fe5938eeb40c8c24b91e87c4e6199f5b90ca97539e52d40c714677f97e4a94"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bac712b5ac49419f57b397743f297bb4f7534aefabb9b2780d9662a8cbb32d0"
     }
   }
