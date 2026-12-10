@@ -59,7 +59,7 @@ noncomputable def LiuQiuDahlstenVedral.pdmBA {A₁ B₁ A₂ B₂ : Type*}
 /-- The trace norm, written using the positive square root of Xᴴ * X. -/
 noncomputable def LiuQiuDahlstenVedral.traceNorm {A : Type*} [Fintype A]
     (x : Matrix A A ℂ) : ℝ :=
-  open MatrixOrder in
+  open Classical MatrixOrder in
   RCLike.re (CFC.sqrt (xᴴ * x)).trace
 
 /-- The pure-product-input conjecture following Theorem 3 in arXiv:2303.10544v4. -/

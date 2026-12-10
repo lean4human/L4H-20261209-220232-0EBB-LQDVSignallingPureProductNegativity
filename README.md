@@ -30,6 +30,20 @@ R_{B_1 A_2}=\operatorname{Tr}_{A_1 B_2}R_{12},\qquad
 f(R)=\operatorname{Tr}\sqrt{RR^\dagger}-1.
 $$
 
+## Source attribution
+
+Authors: Xiangjing Liu, Yixian Qiu, Oscar Dahlsten, Vlatko Vedral
+
+Location: arXiv:2303.10544v4, printed and PDF p. 3, right column, the unnumbered conjecture beginning “We moreover conjecture that if the channel is signalling from B to A” in the paragraph beginning “Theorem 3 additionally has value”.
+
+Liu, Qiu, Dahlsten and Vedral pose the conjecture after Theorem 3 and treat a restricted family of two-qubit unitary channels in Supplementary Information §VI. TrureTuring proves the witness statement for arbitrary positive finite dimensions in D5.S3.Quantum.QuantumChannels.SignallingPureProductNegativity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.
+
+Previous manuscript commit: `a0394f0a109b358f29e94a5f1215ef281c3ce871`
+
+## 中文题面
+
+设 $\mathcal{P}$ 是任意从 $A_1 B_1$ 到 $A_2 B_2$ 的有限维二体量子信道，且允许从 $B_1$ 向 $A_2$ 传信。证明存在 $A_1$ 上的单位向量 $a$ 和 $B_1$ 上的单位向量 $b$，使得以 $|a\rangle\langle a|\otimes |b\rangle\langle b|$ 为纯乘积输入态时，约化伪密度矩阵满足 $f(R_{B_1 A_2})>0$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
