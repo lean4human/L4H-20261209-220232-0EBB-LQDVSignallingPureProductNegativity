@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonempty types encode positive dimensions, including dimension one. The four dimensions need not coincide, and DecidableEq is available for each finite type.",
+      "clause": "finite-cptp-channel",
+      "conclusion": "The channel is universally quantified before the signalling implication and the existential pure-product witnesses.",
+      "definitions": "Complex square matrices model operators on the subsystem Hilbert spaces. The bundled CP map and TracePreserving p together express a CPTP quantum channel.",
+      "dependencies": "Mathlib supplies finite index types, CStarMatrix and CompletelyPositiveMap. The local trace preservation predicate is an explicit equality of traces.",
+      "hypotheses": "The hypotheses are positive finite dimensions, complete positivity supplied by the map type and trace preservation for every input matrix.",
+      "nonvacuity": "Identity channels exhibit CPTP maps in matching dimensions. The two-qubit SWAP channel additionally allows B to A signalling and makes the full antecedent satisfiable.",
+      "quantifiers": "Four universally quantified finite nonempty index types specify independent input and output dimensions, followed by every completely positive map p of the displayed type.",
+      "scope_and_credit": "The paper uses CPTP maps in the paragraph before Theorem 3 and supplementary Eq. (40). This registration is the finite-dimensional algebraic extension of its qubit PDM formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When B₁ is one-dimensional or A₂ is one-dimensional, the factorization exists for CPTP p and the implication has a false antecedent in those cases.",
+      "clause": "signalling-factorization",
+      "conclusion": "IsSignallingBA asserts failure of the no-signalling factorization, from B₁ input to A₂ output, exactly the antecedent in the conjecture.",
+      "definitions": "matrixAction transports a bundled CP linear map to ordinary matrices. partialTraceRight sums diagonal entries of the second tensor factor, so the two marginals are over B₂ and B₁ respectively.",
+      "dependencies": "The local definitions of TracePreserving, matrixAction and partialTraceRight make the CPTP factor and its action explicit using Mathlib.",
+      "hypotheses": "Supplementary Eq. (40) gives a CP factor on all input density states. These states span the complex matrix space, so linearity extends the identity to all complex matrices. Since p preserves trace and partial trace is onto for nonempty B₁, such a factor preserves trace.",
+      "nonvacuity": "A two-qubit SWAP can produce distinct A₂ marginals from distinct B₁ inputs with the same A₁ input marginal, exhibiting the required failure of factorization.",
+      "quantifiers": "The negation encloses existence of a single CP map t with trace preservation and a universal matrix equality for every complex input x.",
+      "scope_and_credit": "Supplementary Section V Eq. (40) is the semicausality condition. The conjecture after Theorem 3 uses its negation to express B-to-A signalling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional input still gives the single matrix-unit term, and distinct input and output dimensions give a well-typed combined matrix.",
+      "clause": "input-transposed-choi",
+      "conclusion": "This defines precisely the input-transposed CJ matrix used in the source two-time formula, with no additional normalization factor.",
+      "definitions": "Matrix.single j i 1 denotes Eji while p (Matrix.single i j 1) denotes P(Eij), with Kronecker product placing input before output.",
+      "dependencies": "The definition uses Mathlib Matrix.single, finite sums, matrixAction and the matrix Kronecker product.",
+      "hypotheses": "Finite input indices give finite sums and the ordinary matrix representation of p. The product basis is provided by the four index types.",
+      "nonvacuity": "For a two-dimensional input the off-diagonal matrix units are present in both sums, so the transpose convention has mathematical content.",
+      "quantifiers": "Both sums range over all basis indices of the entire A₁ × B₁ input Hilbert space, each term using the same ordered pair of indices.",
+      "scope_and_credit": "Main text Eq. (4) explicitly transposes the input matrix unit. Supplementary Eq. (41) repeats that convention for the bipartite channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional subsystem has unit vectors as well. Rank-one projectors remain normalized in that case and no orthogonality or Schmidt-rank restriction is needed.",
+      "clause": "unit-pure-product-witnesses",
+      "conclusion": "Both unit equations and strictly positive negativity hold for the same pair of witnesses. This is the existence claim at the end of the original conjecture.",
+      "definitions": "Complex coordinate functions with star-dot-product one are unit vectors. The local pdmBA constructs the corresponding two rank-one projectors and their tensor product.",
+      "dependencies": "Mathlib complex conjugation and dot products encode the norm equations, while pdmBA and traceNorm determine the required inequality.",
+      "hypotheses": "The channel must preserve trace and allow B₁-to-A₂ signalling. No arbitrary initial entangled state or additional unitary-channel assumption is imposed.",
+      "nonvacuity": "The nonempty input types admit normalized coordinate vectors, and SWAP supplies a concrete example where the signalling hypothesis holds.",
+      "quantifiers": "Once a channel and its two assumptions are given, the existential a and b may depend on the channel and both obey their own normalization equalities.",
+      "scope_and_credit": "Main text PDF page 3 right column states the pure product existence conjecture. The immediately preceding maximizing-input suggestion is a separate mathematical question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output identity is well-defined also for dimension one, and is unnormalized exactly as in the source formula.",
+      "clause": "input-state-embedding",
+      "conclusion": "The formula supplies rho for the Jordan product with the CJ matrix on the same four subsystems in input-output order.",
+      "definitions": "vecMulVec a (star a) has entries ai conjugate aj and likewise for b. The tensor product with the output identity implements rho1 tensor I2.",
+      "dependencies": "Mathlib vecMulVec, pointwise star, Kronecker product and the identity matrix implement the source expression.",
+      "hypotheses": "The normalization equalities in the target ensure that the two input factors are rank-one density operators of trace one.",
+      "nonvacuity": "For any pair of unit vectors the input projectors are nonzero and their tensor product has trace one.",
+      "quantifiers": "For each candidate a and b, rho is the specified matrix on the full input-output product, so the embedding is fixed by the witnesses.",
+      "scope_and_credit": "Main text Theorem 1 Eq. (5) defines rho as rho1 tensor identity on the second time. The conjecture chooses rho1 to be a pure product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar is the complex real number one-half and remains valid for all positive finite dimensions including singleton types.",
+      "clause": "two-time-jordan-product",
+      "conclusion": "The local r is exactly the algebraic two-time PDM of Eq. (5), before taking the two unwanted subsystem traces.",
+      "definitions": "The scalar one-half multiplies the sum of the two matrix products in the indicated order, the symmetrized product of M and rho.",
+      "dependencies": "This uses the explicit prior m and rho definitions, ordinary Matrix multiplication, addition and scalar multiplication over ℂ.",
+      "hypotheses": "The previously defined CJ matrix and embedded product state have the same input-output square matrix shape.",
+      "nonvacuity": "The formula applies to every CPTP channel and unit product input, so the PDM is constructed without assuming its positivity or negativity.",
+      "quantifiers": "The expression defines one full PDM for each channel and pair of input vectors, with no independent existential matrix variable.",
+      "scope_and_credit": "Theorem 1 on PDF page 2 proves Eq. (5) for coarse-grained Pauli measurements on qubits. The frozen statement uses its algebraic formula in all finite dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For singleton discarded factors the sum becomes the corresponding single diagonal block. The remaining factors may have different dimensions.",
+      "clause": "reduction-b1-a2",
+      "conclusion": "The reduced matrix is on B₁ × A₂ exactly as required for the directional witness in the source conjecture.",
+      "definitions": "The reordering sends ((a,d),(b,c)) to ((a,b),(c,d)). Taking the same k on both sides traces out A₁ and B₂ and keeps B₁ and A₂ in that order.",
+      "dependencies": "The reordered submatrix and explicit diagonal summation implement the partial trace directly using Mathlib matrix entries.",
+      "hypotheses": "The input to the reduction is the full r matrix with indices (A₁ × B₁) × (A₂ × B₂), defined by the preceding Jordan product.",
+      "nonvacuity": "Finite nonempty discarded index types give a defined finite sum and the retained types are also nonempty, yielding a well-defined reduced matrix.",
+      "quantifiers": "For every surviving pair of row and column indices i,j on B₁ × A₂, the sum ranges over all discarded A₁ × B₂ indices k.",
+      "scope_and_credit": "Supplementary Section V Eq. (42) begins with Tr over A₁B₂ of the full matrix. The source conjecture on page 3 uses this same reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At trace-norm one the strict condition fails, matching zero PDM negativity. The formula remains meaningful for all finite positive dimensions.",
+      "clause": "trace-norm-monotone",
+      "conclusion": "Subtracting one and requiring a strict positive result at the target conclusion reproduces the causal monotone f(R)>0 of the paper.",
+      "definitions": "traceNorm x is the real part of the trace of the positive square root of xᴴx. Substitution x = Rᴴ gives RRᴴ, the radicand of Eq. (2), whose trace is real.",
+      "dependencies": "The frozen repair opens Classical locally for the matrix CFC instance, beside MatrixOrder. The trace and CFC.sqrt expression itself has the source mathematical meaning. Pinned elaboration and instance selection remain for official CI.",
+      "hypotheses": "The trace-norm formula uses the Gram matrix xᴴx, which is positive semidefinite for every complex matrix. Positivity of the PDM is not required to define this expression.",
+      "nonvacuity": "For normalized density operators the expression evaluates to zero, while the conjecture demands a strict excess for at least one permitted input of a signalling channel.",
+      "quantifiers": "The norm function accepts every square complex matrix on a finite index type. The target applies it to the adjoint of the reduced PDM for the same witnesses.",
+      "scope_and_credit": "Main text Eq. (2) defines f(R)=trace sqrt(RR†)-1. TrureTuring result is registered for this strict inequality, and the source proves a restricted family in supplementary Section VI.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "759c2a1d02f64ce9dcd093d85fa0f8d70dffc0a468dd3d429f1bd08d90938ad6",
+  "repository": "lean4human/L4H-20261209-220232-0EBB-LQDVSignallingPureProductNegativity",
+  "reviewer_operation": "site-review-ZS-B32jWJEYU_WIQSOugLA9oGY8t4Z4W2zxkwVzDX3Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire frozen original statement and definitions were checked against the fixed paper: the conjecture after Theorem 3 on PDF page 3, Eqs. (2), (4), (5) on page 2, supplementary Eq. (40) on PDF page 11, Eq. (42) on PDF page 12 and the separate two-qubit unitary calculation in Section VI. Eight anchored obligations account for the full domain, CPTP channel, signalling direction, transpose convention, unit product witnesses, embedded input, symmetrized PDM, partial trace and strict trace-norm excess. Both decoded languages use the same mathematical assertions and formula conventions. The paper states the qubit operational setting and the frozen target specifies the general finite-dimensional algebraic extension. Attribution preserves the authors’ conjecture, its special-case argument and the later registered TrureTuring result. The pure-product maximization suggestion and other independent questions remain separately located.",
+  "source_digest": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30",
+  "target_id": "proposition"
+}
