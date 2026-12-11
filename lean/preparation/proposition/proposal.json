@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The four subsystem Hilbert spaces have positive finite dimension, and $\\mathcal{P}$ is completely positive and trace preserving (CPTP).",
+      "id": "finite-cptp-channel",
+      "lean_fragment": "  ∀ (A₁ B₁ A₂ B₂ : Type*)\n    [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁]\n    [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂]\n    [Nonempty A₁] [Nonempty B₁] [Nonempty A₂] [Nonempty B₂]\n    (p : CompletelyPositiveMap\n      (CStarMatrix (A₁ × B₁) (A₁ × B₁) ℂ) (CStarMatrix (A₂ × B₂) (A₂ × B₂) ℂ)),\n    LiuQiuDahlstenVedral.TracePreserving p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Signalling from $B_1$ to $A_2$ means that there is no CPTP map $\\mathcal{T}$ from $A_1$ to $A_2$ satisfying the following identity for every complex input matrix $X$.\n\n$$\n\\operatorname{Tr}_{B_2}\\mathcal{P}(X)\n=\\mathcal{T}(\\operatorname{Tr}_{B_1}X)\n$$",
+      "id": "signalling-factorization",
+      "lean_fragment": "  ¬ ∃ t : CompletelyPositiveMap (CStarMatrix A₁ A₁ ℂ) (CStarMatrix A₂ A₂ ℂ),\n    LiuQiuDahlstenVedral.TracePreserving t ∧\n    ∀ x : Matrix (A₁ × B₁) (A₁ × B₁) ℂ,\n      LiuQiuDahlstenVedral.partialTraceRight (LiuQiuDahlstenVedral.matrixAction p x) =\n        LiuQiuDahlstenVedral.matrixAction t (LiuQiuDahlstenVedral.partialTraceRight x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_{ij}$ denote the matrix units of an orthonormal product basis of $A_1 B_1$. Use the input-transposed Choi–Jamiołkowski convention and the algebraic two-time pseudo-density matrix (PDM) from Eqs. (2), (4) and (5).\n\n$$\nM_{12}=\\sum_{i,j} E_{ji}\\otimes\\mathcal{P}(E_{ij}),\\qquad",
+      "id": "input-transposed-choi",
+      "lean_fragment": "  ∑ i, ∑ j, Matrix.single j i (1 : ℂ) ⊗ₖ p (Matrix.single i j 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist unit vectors $a$ on $A_1$ and $b$ on $B_1$ such that the pure product input $|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|$ gives $f(R_{B_1 A_2})>0$.",
+      "id": "unit-pure-product-witnesses",
+      "lean_fragment": "    ∃ (a : A₁ → ℂ) (b : B₁ → ℂ), star a ⬝ᵥ a = 1 ∧ star b ⬝ᵥ b = 1 ∧\n      0 < LiuQiuDahlstenVedral.traceNorm (LiuQiuDahlstenVedral.pdmBA p a b)ᴴ - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho=(|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|)\\otimes I_{A_2 B_2},",
+      "id": "input-state-embedding",
+      "lean_fragment": "  let ρ := (vecMulVec a (star a) ⊗ₖ vecMulVec b (star b)) ⊗ₖ\n    (1 : Matrix (A₂ × B₂) (A₂ × B₂) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{12}=\\tfrac12(M_{12}\\rho+\\rho M_{12}),\\qquad",
+      "id": "two-time-jordan-product",
+      "lean_fragment": "  let r := (1 / 2 : ℂ) • (m * ρ + ρ * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{B_1 A_2}=\\operatorname{Tr}_{A_1 B_2}R_{12},\\qquad",
+      "id": "reduction-b1-a2",
+      "lean_fragment": "  let reorder := fun x : (A₁ × B₂) × (B₁ × A₂) => ((x.1.1, x.2.1), (x.2.2, x.1.2))\n  fun i j => ∑ k : A₁ × B₂, (r.submatrix reorder reorder) (k, i) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(R)=\\operatorname{Tr}\\sqrt{RR^\\dagger}-1.",
+      "id": "trace-norm-monotone",
+      "lean_fragment": "noncomputable def LiuQiuDahlstenVedral.traceNorm {A : Type*} [Fintype A]\n    (x : Matrix A A ℂ) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (xᴴ * x)).trace",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7808d48cd2527c0d15b30f90edefc8e7f56ca4be",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the existence of normalized input vectors for each CPTP channel that fails the B-to-A no-signalling factorization. It adopts the algebraic finite-dimensional CJ and PDM conventions explicitly.",
+      "credit": "Liu, Qiu, Dahlsten and Vedral pose the conjecture in arXiv:2303.10544v4, page 3, and treat a restricted two-qubit unitary family in supplementary Section VI. The registered fixed TrureTuring result gives arbitrary positive finite-dimensional witnesses.",
+      "motivation": "A reduced two-time PDM with strictly positive negativity witnesses directional signalling. The conjecture asks whether a pure product preparation suffices whenever a finite-dimensional channel permits signalling from B to A.",
+      "statement": "For every finite-dimensional bipartite quantum channel $\\mathcal{P}$ from $A_1 B_1$ to $A_2 B_2$ that permits signalling from $B_1$ to $A_2$, show that there exist unit vectors $a$ on $A_1$ and $b$ on $B_1$ such that the pure product input $|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|$ gives $f(R_{B_1 A_2})>0$.",
+      "title": "Liu–Qiu–Dahlsten–Vedral conjecture on pure product witnesses of quantum signalling"
+    },
+    "zh": {
+      "contribution": "冻结命题以完全正映射及保迹条件表述量子信道，否定 A 端边缘的因子分解以表达传信，再要求两个归一化输入向量给出严格正的 PDM 负性量值。采用原文公式的有限维代数形式。",
+      "credit": "Liu、Qiu、Dahlsten 与 Vedral 在 arXiv:2303.10544v4 第 3 页提出猜想，补充材料第 VI 节处理一类两量子比特幺正信道。固定的 TrureTuring result 给出任意非零有限维的见证结论。",
+      "motivation": "约化两时刻伪密度矩阵的严格正负性量值可以见证定向传信。本猜想询问任意允许 B 向 A 传信的有限维信道是否都存在纯乘积输入态作为见证。",
+      "statement": "设 $\\mathcal{P}$ 是任意从 $A_1 B_1$ 到 $A_2 B_2$ 的有限维二体量子信道，且允许从 $B_1$ 向 $A_2$ 传信。证明存在 $A_1$ 上的单位向量 $a$ 和 $B_1$ 上的单位向量 $b$，使得以 $|a\\rangle\\langle a|\\otimes |b\\rangle\\langle b|$ 为纯乘积输入态时，约化伪密度矩阵满足 $f(R_{B_1 A_2})>0$。",
+      "title": "Liu–Qiu–Dahlsten–Vedral 关于用纯乘积输入态见证量子传信的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220232-0EBB-LQDVSignallingPureProductNegativity",
+  "review_scope": {
+    "boundary_cases": "Singleton subsystem index types are permitted. When B₁ or A₂ has dimension one the signalling antecedent cannot hold for a CPTP channel. Strict positivity excludes the zero-negativity case, and the trace formula and reductions remain defined at these boundaries.",
+    "correspondence": {
+      "conclusion": "For each such channel there are unit complex vectors a and b defining a pure product input with strictly positive trace-norm excess of the reduced PDM on B₁ and A₂. The target quantifies both witnesses existentially after the hypotheses.",
+      "correspondence": "Source Eji tensor P(Eij) corresponds to Matrix.single j i 1 tensor p (Matrix.single i j 1). The pure projectors and output identity are multiplied symmetrically by one-half, then the explicit reindexing traces A₁ and B₂. Passing the reduced matrix adjoint to traceNorm yields the paper radicand RR†.",
+      "definitions": "Equations (2), (4), (5), supplementary (40) and (42) give the causal monotone, input-transposed CJ matrix, symmetrized product, no-signalling factorization and subsystem reduction. The frozen manuscript spells out the finite-dimensional algebraic PDM convention and the local Lean definitions express those formulas.",
+      "hypotheses": "Four finite nonempty types model the positive finite dimensions. The map is completely positive by its type and trace preserving by an explicit predicate. Failure of an A-output marginal factorization through the A-input marginal is the B-to-A signalling hypothesis.",
+      "reviewer": "site-review-ZS-B32jWJEYU_WIQSOugLA9oGY8t4Z4W2zxkwVzDX3Q",
+      "scope": "The source derives the operational PDM formula for qubits. This target explicitly uses its algebraic finite-dimensional extension, also indicated by the fixed archive and declaration. The source credits Liu, Qiu, Dahlsten and Vedral for the conjecture and their restricted calculation. The maximum-negativity question and the broader measurement/protocol questions have separate scope. TrureTuring supplies the later arbitrary-finite-dimensional witness result.",
+      "source_statement": "The unnumbered conjecture at arXiv:2303.10544v4, PDF and printed page 3, right column after Theorem 3, asks for a pure product input yielding strictly positive f(R_B1A2) whenever the channel signals B to A. Supplementary Section VI restates the witness question and treats a restricted family of two-qubit unitaries."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the map transport, partial traces, CJ and PDM formulas and trace norm locally. The correction changes local Classical scope for CFC.sqrt. Official pinned elaboration and proof CI will check the repair and the separate proof adapter referencing the fixed TrureTuring declaration.",
+    "domains": "The four finite nonempty types are independent matrix index sets over complex numbers. Their products index input, output, full PDM and retained marginal. DecidableEq provides the finite matrix infrastructure. The claim is algebraic in arbitrary positive finite dimensions.",
+    "nonvacuity": "For example, a SWAP channel between two qubit subsystems is CPTP and changes the A₂ marginal when the B₁ input changes with A₁ fixed. The antecedent is satisfiable and the source conjecture asks for normalized product witnesses for all such channels.",
+    "preparer": "site-publication-7808d48cd2527c0d15b30f90edefc8e7f56ca4be",
+    "reviewer": "site-review-ZS-B32jWJEYU_WIQSOugLA9oGY8t4Z4W2zxkwVzDX3Q",
+    "source_sha256": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30",
+    "target_digest": "4a708e50e58b7fd275c25b4b55bda117303f1f773fff5a466d7deed3c08b81b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiangjing Liu",
+      "Yixian Qiu",
+      "Oscar Dahlsten",
+      "Vlatko Vedral"
+    ],
+    "locator": "arXiv:2303.10544v4, printed and PDF p. 3, right column, the unnumbered conjecture beginning “We moreover conjecture that if the channel is signalling from B to A” in the paragraph beginning “Theorem 3 additionally has value”.",
+    "path": "README.md",
+    "prior_credit": "Liu, Qiu, Dahlsten and Vedral pose the conjecture after Theorem 3 and treat a restricted family of two-qubit unitary channels in Supplementary Information §VI. TrureTuring proves the witness statement for arbitrary positive finite dimensions in D5.S3.Quantum.QuantumChannels.SignallingPureProductNegativity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "7808d48cd2527c0d15b30f90edefc8e7f56ca4be",
+    "sha256": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30"
+  },
+  "source_digest": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30",
+  "sources": {
+    "README.md": {
+      "sha256": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder Kronecker MatrixOrder\n\n/-- Trace preservation of a bundled completely positive map. -/\ndef LiuQiuDahlstenVedral.TracePreserving {A B : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (p : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)) : Prop :=\n  ∀ x : CStarMatrix A A ℂ, Matrix.trace (p x) = Matrix.trace x\n\n/-- Express a completely positive map as a linear map on ordinary matrices. -/\nnoncomputable def LiuQiuDahlstenVedral.matrixAction {A B : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (p : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)) :\n    Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ :=\n  CStarMatrix.ofMatrixₗ.symm.toLinearMap.comp\n    (p.toLinearMap.comp CStarMatrix.ofMatrixₗ.toLinearMap)\n\n/-- Partial trace over the second tensor factor. -/\nnoncomputable def LiuQiuDahlstenVedral.partialTraceRight {A B : Type*} [Fintype B]\n    (x : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun i j => ∑ b, x (i, b) (j, b)\n\n/-- Signalling from B to A means the A-output marginal has no CPTP factorization\nthrough the A-input marginal. -/\ndef LiuQiuDahlstenVedral.IsSignallingBA {A₁ B₁ A₂ B₂ : Type*}\n    [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁]\n    [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂]\n    (p : CompletelyPositiveMap\n      (CStarMatrix (A₁ × B₁) (A₁ × B₁) ℂ) (CStarMatrix (A₂ × B₂) (A₂ × B₂) ℂ)) :\n    Prop :=\n  ¬ ∃ t : CompletelyPositiveMap (CStarMatrix A₁ A₁ ℂ) (CStarMatrix A₂ A₂ ℂ),\n    LiuQiuDahlstenVedral.TracePreserving t ∧\n    ∀ x : Matrix (A₁ × B₁) (A₁ × B₁) ℂ,\n      LiuQiuDahlstenVedral.partialTraceRight (LiuQiuDahlstenVedral.matrixAction p x) =\n        LiuQiuDahlstenVedral.matrixAction t (LiuQiuDahlstenVedral.partialTraceRight x)\n\n/-- The input-transposed Choi–Jamiołkowski matrix from Eq. (4). -/\nnoncomputable def LiuQiuDahlstenVedral.cjMatrix {A B : Type*}\n    [Fintype A] [DecidableEq A]\n    (p : Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ) : Matrix (A × B) (A × B) ℂ :=\n  ∑ i, ∑ j, Matrix.single j i (1 : ℂ) ⊗ₖ p (Matrix.single i j 1)\n\n/-- The two-time pseudo-density matrix from Eq. (5), traced over A₁ and B₂. -/\nnoncomputable def LiuQiuDahlstenVedral.pdmBA {A₁ B₁ A₂ B₂ : Type*}\n    [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁]\n    [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂]\n    (p : CompletelyPositiveMap\n      (CStarMatrix (A₁ × B₁) (A₁ × B₁) ℂ) (CStarMatrix (A₂ × B₂) (A₂ × B₂) ℂ))\n    (a : A₁ → ℂ) (b : B₁ → ℂ) : Matrix (B₁ × A₂) (B₁ × A₂) ℂ :=\n  let m := LiuQiuDahlstenVedral.cjMatrix (LiuQiuDahlstenVedral.matrixAction p)\n  let ρ := (vecMulVec a (star a) ⊗ₖ vecMulVec b (star b)) ⊗ₖ\n    (1 : Matrix (A₂ × B₂) (A₂ × B₂) ℂ)\n  let r := (1 / 2 : ℂ) • (m * ρ + ρ * m)\n  let reorder := fun x : (A₁ × B₂) × (B₁ × A₂) => ((x.1.1, x.2.1), (x.2.2, x.1.2))\n  fun i j => ∑ k : A₁ × B₂, (r.submatrix reorder reorder) (k, i) (k, j)\n\n/-- The trace norm, written using the positive square root of Xᴴ * X. -/\nnoncomputable def LiuQiuDahlstenVedral.traceNorm {A : Type*} [Fintype A]\n    (x : Matrix A A ℂ) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (xᴴ * x)).trace\n\n/-- The pure-product-input conjecture following Theorem 3 in arXiv:2303.10544v4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A₁ B₁ A₂ B₂ : Type*)\n    [Fintype A₁] [DecidableEq A₁] [Fintype B₁] [DecidableEq B₁]\n    [Fintype A₂] [DecidableEq A₂] [Fintype B₂] [DecidableEq B₂]\n    [Nonempty A₁] [Nonempty B₁] [Nonempty A₂] [Nonempty B₂]\n    (p : CompletelyPositiveMap\n      (CStarMatrix (A₁ × B₁) (A₁ × B₁) ℂ) (CStarMatrix (A₂ × B₂) (A₂ × B₂) ℂ)),\n    LiuQiuDahlstenVedral.TracePreserving p →\n    LiuQiuDahlstenVedral.IsSignallingBA p →\n    ∃ (a : A₁ → ℂ) (b : B₁ → ℂ), star a ⬝ᵥ a = 1 ∧ star b ⬝ᵥ b = 1 ∧\n      0 < LiuQiuDahlstenVedral.traceNorm (LiuQiuDahlstenVedral.pdmBA p a b)ᴴ - 1\n",
+    "state": "preparing",
+    "target_digest": "4a708e50e58b7fd275c25b4b55bda117303f1f773fff5a466d7deed3c08b81b8"
+  },
+  "target_id": "proposition"
+}

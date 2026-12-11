@@ -24,6 +24,30 @@
           "value": "选取一个合适的纯乘积输入态后，约化伪密度矩阵的负性量值严格大于零，因而可以见证定向传信。该结论覆盖任意有限维 CPTP 动力学，包括非幺正信道。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton subsystem index types are permitted. When B₁ or A₂ has dimension one the signalling antecedent cannot hold for a CPTP channel. Strict positivity excludes the zero-negativity case, and the trace formula and reductions remain defined at these boundaries.",
+        "correspondence": {
+          "conclusion": "For each such channel there are unit complex vectors a and b defining a pure product input with strictly positive trace-norm excess of the reduced PDM on B₁ and A₂. The target quantifies both witnesses existentially after the hypotheses.",
+          "correspondence": "Source Eji tensor P(Eij) corresponds to Matrix.single j i 1 tensor p (Matrix.single i j 1). The pure projectors and output identity are multiplied symmetrically by one-half, then the explicit reindexing traces A₁ and B₂. Passing the reduced matrix adjoint to traceNorm yields the paper radicand RR†.",
+          "definitions": "Equations (2), (4), (5), supplementary (40) and (42) give the causal monotone, input-transposed CJ matrix, symmetrized product, no-signalling factorization and subsystem reduction. The frozen manuscript spells out the finite-dimensional algebraic PDM convention and the local Lean definitions express those formulas.",
+          "hypotheses": "Four finite nonempty types model the positive finite dimensions. The map is completely positive by its type and trace preserving by an explicit predicate. Failure of an A-output marginal factorization through the A-input marginal is the B-to-A signalling hypothesis.",
+          "reviewer": "site-review-ZS-B32jWJEYU_WIQSOugLA9oGY8t4Z4W2zxkwVzDX3Q",
+          "scope": "The source derives the operational PDM formula for qubits. This target explicitly uses its algebraic finite-dimensional extension, also indicated by the fixed archive and declaration. The source credits Liu, Qiu, Dahlsten and Vedral for the conjecture and their restricted calculation. The maximum-negativity question and the broader measurement/protocol questions have separate scope. TrureTuring supplies the later arbitrary-finite-dimensional witness result.",
+          "source_statement": "The unnumbered conjecture at arXiv:2303.10544v4, PDF and printed page 3, right column after Theorem 3, asks for a pure product input yielding strictly positive f(R_B1A2) whenever the channel signals B to A. Supplementary Section VI restates the witness question and treats a restricted family of two-qubit unitaries."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the map transport, partial traces, CJ and PDM formulas and trace norm locally. The correction changes local Classical scope for CFC.sqrt. Official pinned elaboration and proof CI will check the repair and the separate proof adapter referencing the fixed TrureTuring declaration.",
+        "domains": "The four finite nonempty types are independent matrix index sets over complex numbers. Their products index input, output, full PDM and retained marginal. DecidableEq provides the finite matrix infrastructure. The claim is algebraic in arbitrary positive finite dimensions.",
+        "evidence": {
+          "audit_sha256": "2994fcf70a671f9265116c2d12949c49e9a71ec7db3e17f7a7a830fc81fba6f9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "759c2a1d02f64ce9dcd093d85fa0f8d70dffc0a468dd3d429f1bd08d90938ad6"
+        },
+        "nonvacuity": "For example, a SWAP channel between two qubit subsystems is CPTP and changes the A₂ marginal when the B₁ input changes with A₁ fixed. The antecedent is satisfiable and the source conjecture asks for normalized product witnesses for all such channels.",
+        "preparer": "site-publication-7808d48cd2527c0d15b30f90edefc8e7f56ca4be",
+        "reviewer": "site-review-ZS-B32jWJEYU_WIQSOugLA9oGY8t4Z4W2zxkwVzDX3Q",
+        "source_sha256": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30",
+        "target_digest": "4a708e50e58b7fd275c25b4b55bda117303f1f773fff5a466d7deed3c08b81b8"
+      },
       "source": {
         "authors": [
           "Xiangjing Liu",
@@ -37,7 +61,7 @@
         "revision": "7808d48cd2527c0d15b30f90edefc8e7f56ca4be",
         "sha256": "b198820b83cd3ba88c20fe640f31512f2c903c4d0b130edc04b6f584cf63ca30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a708e50e58b7fd275c25b4b55bda117303f1f773fff5a466d7deed3c08b81b8"
     }
   }
